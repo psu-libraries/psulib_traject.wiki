@@ -7,7 +7,7 @@ Everything from Sirsi but
 * Includes "junk tags" 
   * The "dump junk tag list" is not applied when we export MARC records for the BlackCat. 
   * 59x and 9xx are both local control tags, which we may want to display (if not internal). 
-    eg. 090 not included but 541 is included. 
+    eg. 090 is not included but 541 is included. 
 
 
 
