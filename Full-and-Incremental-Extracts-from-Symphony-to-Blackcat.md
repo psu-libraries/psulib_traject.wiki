@@ -1,6 +1,9 @@
 
 This page is to document the process for Full and Incremental extracts taken from Symphony and how they are loaded to Blackcat Server. 
 
+# What is included in a Symphony extract for Blackcat?
+TBD
+
 # Full Extracts to Blackcat
 The process for a full extract to Blackcat will be as follows:
 
@@ -27,9 +30,12 @@ The process for a full extract to Blackcat will be as follows:
     #5,35 * * * * /sirsi/Psuscripts/Scripts/move_edited_records_to_blackcat >> /sirsi/Unicorn/PSULinkages/Blackcat/cron_log 2> /sirsi/Unicorn/PSULinkages/Blackcat/cron_error_log
     ```
 # Incrementals to Blackcat
+
 TBD
 
+* What happens if an item changes libraries? For instance, if a BOOKFLOAT item is checked into a different library, the item library changes (ie, the library changes). Since any change to the library (item library in Workflows) forces a re-index of the catalog record by putting the catalog key into `/sirsi/Unicorn/Database/Edit`, the incremental extracts will pick up records for re-indexing. 
 
 
+***
 
 *Note: These processes will be elaborated as the process is fully tested and implemented.*
