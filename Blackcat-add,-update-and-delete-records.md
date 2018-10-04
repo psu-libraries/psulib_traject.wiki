@@ -24,5 +24,8 @@ TODO:
 * It processes delete extracts from Symphony. Check [Incrementals](https://github.com/psu-libraries/psulib_traject/wiki/Full-and-Incremental-Extracts-from-Symphony-to-Blackcat#incrementals-to-blackcat) from Symphony to Blackcat for more info on delete extracts.
 * Extracts on the Symphony side run every 30 minutes and are scp'd from production `Symphony` to the load directory (`/data/symphony_data/deletes`) on `blackcat01qa`. 
 * If there are extract files in the the load directory, the script processes `only the least recent file`. This file includes a list of cat keys(id) to be deleted. The script runs curl commands to delete records from the index.
+  ```
+  /usr/bin/curl 'http://localhost:8983/solr/blacklight-core/update?commit=true' -H 'Content-type:text/xml' -d '<delete><id>$key</id></delete>'
+  ```
 * The script adds a log entry to `/data/symphony_data/deletes/done/deletes.log` for each run with the name of the processed deletes file, the extract date of the file and total number of files in the load directory. This log file is rotated with logrotate.
 * Processed file is moved to `/data/symphony_data/deletes/done` and a cleanup script runs the first of every month to clean up old files that are over 365 days old.
