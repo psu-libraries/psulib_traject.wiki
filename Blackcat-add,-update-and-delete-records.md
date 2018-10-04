@@ -1,6 +1,21 @@
 # Add and Update Records
 
+* Script to add and update records to Blackcat index runs on `blackcat01qa` server every 15 minutes.
+* It processes MARC add/update extracts from Symphony. Check [Incrementals to Blackcat](https://github.com/psu-libraries/psulib_traject/wiki/Full-and-Incremental-Extracts-from-Symphony-to-Blackcat#incrementals-to-blackcat) for more info on add/update extracts.
+* Extracts on the Symphony side run every 30 minutes and are scp'd from production `Symphony` to the load directory (`/data/symphony_data/adds_updates`) on `blackcat01qa`. 
+* If there are extract files in the the load directory, the script runs a traject cmd to index `only the most recent MARC file`. 
+* Traject cmd runs from `/opt/psulib_traject` directory to update Blackcat index.
+  ```
+  bundle exec traject -s processing_thread_pool=7 -s log.file=/var/log/traject/traject.log -s log.error_file=/var/log/traject/traject_error.log -c /opt/psulib_traject/psulib_config.rb $marc_file"
+  ```
+* If there no extracts in the load directory, right now the script errors out because of a file not found on the ls command.
+* Traject logs are located at `/var/log/traject` directory.
+* The script adds a log entry to `/data/symphony_data/adds_updates/done/adds_updates.log` for each run with the name of the indexed marc file, the extract date of the file and total number of files in the load directory. This log file is rotated with logrotate.
+* Indexed marc file is moved to `/data/symphony_data/adds_updates/done` and a cleanup script runs the first of every month to clean up old index files that are over 365 days old.
 
+TODO:
+*  Script should be able process all extracts that are in `/data/symphony_data/adds_updates` directory.
+*  Should not error if there are no files to process.
 
 
 # Delete Records
