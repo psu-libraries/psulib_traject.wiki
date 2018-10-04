@@ -2,7 +2,14 @@
 This page is to document the process for Full and Incremental extracts processed from Symphony and how they are loaded to Blackcat Server. 
 
 # What is included in a Symphony extract for Blackcat?
-TBD
+Everything from Sirsi but
+* Excludes shadowed records, review records and temporary records
+* Includes "junk tags" 
+  * The "dump junk tag list" is not applied when we export MARC records for the BlackCat. 
+  * 59x and 9xx are both local control tags, which we may want to display (if not internal). 
+    eg. 090 not included but 541 is included. 
+
+
 
 # Full Extracts
 1. Full extract steps needs to happen all in one day and can't happen overnight because of `adutext` clearing out the `/sirsi/Unicorn/Database/Edit` directory. It can start anytime after `adutext` finishes it's daily run. 
