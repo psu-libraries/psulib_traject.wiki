@@ -14,7 +14,7 @@
 * Indexed marc file is moved to `/data/symphony_data/adds_updates/done` and a cleanup script runs the first of every month to clean up old index files that are over 365 days old.
 
 TODO:
-*  Script should be able process all extracts that are in `/data/symphony_data/adds_updates` directory.
+*  Should the script be able process all extracts that are in `/data/symphony_data/adds_updates` directory?
 *  Should not error if there are no files to process.
 
 
