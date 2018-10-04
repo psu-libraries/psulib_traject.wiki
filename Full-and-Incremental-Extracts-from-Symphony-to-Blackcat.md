@@ -21,7 +21,7 @@ TBD
     $ scp -P1855 /prodat/Vendorfiles/ExportRecords/BlackCAT/blackcat_dump.marc sirsi@blackcat01qa.vmhost.psu.edu:/data/symphony_data
 
     ```
-_1.  Run the full index on the Blackcat server._ **Question: Does the cron has to be started after the full index finishes?**
+1.  _Run the full index on the Blackcat server._ **Question: Does the cron has to be started after the full index finishes?**
 
 1.  On the Symphony side, turn on the Sirsi cron job that sends records over to Blackcat.
     ```
