@@ -1,6 +1,6 @@
 # Add and Update Records
 
-* Script to add and update records to Blackcat index runs on `blackcat01qa` server every 15 minutes.
+* [Script to add and update records](https://github.com/psu-libraries/psulib_traject/blob/master/scripts/add_upd_solr_indexes) to Blackcat index runs on `blackcat01qa` server every 15 minutes.
 * It processes MARC add/update extracts from Symphony. Check [Incrementals to Blackcat](https://github.com/psu-libraries/psulib_traject/wiki/Full-and-Incremental-Extracts-from-Symphony-to-Blackcat#incrementals-to-blackcat) for more info on add/update extracts.
 * Extracts on the Symphony side run every 30 minutes and are scp'd from production `Symphony` to the load directory (`/data/symphony_data/adds_updates`) on `blackcat01qa`. 
 * If there are extract files in the the load directory, the script runs a traject cmd to index `only the most recent MARC file`. 
