@@ -1,3 +1,7 @@
+
+This page is to document the process for Full and Incremental extracts taken from Symphony and how they are loaded to Blackcat Server. 
+
+# Full Extracts to Blackcat
 The process for a full extract to Blackcat will be as follows:
 
 1. These steps needs to happen all in one day and can't happen overnight because of adutext clearing out the `/sirsi/Unicorn/Database/Edit` directory. It can start anytime after adutext finishes it's daily run. 
@@ -22,5 +26,10 @@ The process for a full extract to Blackcat will be as follows:
     ```
     #5,35 * * * * /sirsi/Psuscripts/Scripts/move_edited_records_to_blackcat >> /sirsi/Unicorn/PSULinkages/Blackcat/cron_log 2> /sirsi/Unicorn/PSULinkages/Blackcat/cron_error_log
     ```
+# Incrementals to Blackcat
+TBD
 
-*Note: This process will be elaborated as the process is fully tested and implemented.*
+
+
+
+*Note: These processes will be elaborated as the process is fully tested and implemented.*
