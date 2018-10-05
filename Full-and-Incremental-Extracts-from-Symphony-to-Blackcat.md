@@ -1,7 +1,7 @@
 
-This page is to document the process for Full and Incremental extracts processed from Symphony and how they are loaded to Blackcat Server. 
+This page is to document the process for Full and Incremental extracts processed from Symphony and how they are loaded to BlackCat Server.
 
-# What is included in a Symphony extract for Blackcat?
+# What is included in a Symphony extract for BlackCat?
 Everything from Sirsi but
 * Excludes shadowed records, review records and temporary records
 * Includes "junk tags" 
