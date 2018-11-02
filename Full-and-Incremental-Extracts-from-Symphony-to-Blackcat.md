@@ -21,12 +21,7 @@ Everything from Sirsi but
     ```
 1.  Extract all the Symphony MARC data and send it to the Blackcat server.
     ``` 
-    $ selcatalog -oC > /sirsi/MXK/all_catkeys
-
-    $ perl /prodat/Vendorfiles/ExportRecords/BlackCAT/BlackCAT_extract_on_demand.pl /sirsi/MXK/all_catkeys /prodat/Vendorfiles/ExportRecords/BlackCAT/blackcat_dump.marc /prodat/Vendorfiles/ExportRecords/BlackCAT/blackcat_dump.deletes 20180926 /prodat/Vendorfiles/ExportRecords/BlackCAT/blackcat_dump.log
-
     $ scp -P1855 /prodat/Vendorfiles/ExportRecords/BlackCAT/blackcat_dump.marc sirsi@blackcat01qa.vmhost.psu.edu:/data/symphony_data
-
     ```
 1.  _Run the full index on the Blackcat server._ **Question: Does the cron has to be started after the full index finishes?**
 
