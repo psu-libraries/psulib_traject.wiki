@@ -3,7 +3,7 @@ This page is to document the process for Full and Incremental extracts processed
 
 # What is included in a Symphony extract for BlackCat?
 Everything from Sirsi but
-* Excludes shadowed records, review records and temporary records
+* Excludes shadowed records, review records but not temporary records. (Most of the temporary records are shadowed.)
 * Includes "junk tags" 
   * The "dump junk tag list" is not applied when we export MARC records for the BlackCat. 
   * 59x and 9xx are both local control tags, which we may want to display (if not internal). 
