@@ -3,13 +3,13 @@ This page is to document the process for Full and Incremental extracts processed
 
 # What is included in a Symphony extract for BlackCat?
 Everything from Sirsi but
-* Excludes shadowed records, review records but not temporary records. (Most of the temporary records are shadowed.)
-* Includes "junk tags" 
+* Excluding shadowed records, review records but not temporary records. (Most of the temporary records are shadowed.)
+* Excluding item types which should have been shadowed but the item, call or bib level were not shadowed:
+ `CARRELKEY, EBOOKREADR, EQUIP14DAY, EQUIP24FEE, EQUIP24HR, EQUIP3DAY, EQUIP4HR, EQUIP5DAY, EQUIP7DAY, ILL, LAPTOP, PALCI`
+* Including "junk tags" 
   * The "dump junk tag list" is not applied when we export MARC records for the BlackCat. 
   * 59x and 9xx are both local control tags, which we may want to display (if not internal). 
     eg. 090 is not included but 541 is included. 
-
-
 
 # Full Extracts
 1. Full extract steps needs to happen all in one day and can't happen overnight because of `adutext` clearing out the `/sirsi/Unicorn/Database/Edit` directory. It can start anytime after `adutext` finishes it's daily run. 
