@@ -12,6 +12,9 @@ Everything from Sirsi but
     eg. 090 is not included but 541 is included. 
 * Bound-with extracts:  
   TBD
+* Holdings extract:  
+  Originally, 949 was thought to be best, but since there are millions of 949s in The CAT containing legacy data from the LIAS to Sirsi migration (ca., 2001) as well as hundreds of thousands of 949 fields in Bibloaded records (an ongoing practice since the 949 field is used to populate data on the Call Number/Item tab), the 999 field is a better choice.
+  
 
 # Full Extracts
 1. Full extract steps needs to happen all in one day and can't happen overnight because of `adutext` clearing out the `/sirsi/Unicorn/Database/Edit` directory. It can start anytime after `adutext` finishes it's daily run. 
