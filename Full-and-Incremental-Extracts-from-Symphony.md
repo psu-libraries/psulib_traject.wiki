@@ -11,9 +11,9 @@ Everything from Sirsi but
   * 59x and 9xx are both local control tags, which we may want to display (if not internal). 
     eg. 090 is not included but 541 is included. 
 * Bound-with extracts:  
-  TBD
+  Select all the call numbers which are a bound-with CHILD. Find the holdings information and title of the parent of that bound-with child. Append the parent's title as a 591 field and the parent's holding information as a 949 to the child's extracted record.  
 * Holdings extract:  
-  The 949 will be used for the holdings. When you do a dump in Sirsi and specify the holdings to go to 949 field, it will remove any legacy (any 949 in the bib) and put the current holdings in the 949.
+  The 949 will be used for the holdings. During the export of a record, any legacy data (any 949 in the bib) will be removed and the current holdings will be put in the 949.
   
 
 # Full Extracts
