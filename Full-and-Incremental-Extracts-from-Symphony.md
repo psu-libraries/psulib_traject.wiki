@@ -13,7 +13,7 @@ Everything from Sirsi but
 * Bound-with extracts:  
   TBD
 * Holdings extract:  
-  Originally, 949 was thought to be best, but since there are millions of 949s in The CAT containing legacy data from the LIAS to Sirsi migration (ca., 2001) as well as hundreds of thousands of 949 fields in Bibloaded records (an ongoing practice since the 949 field is used to populate data on the Call Number/Item tab), the 999 field is a better choice.
+  The 949 will be used for the holdings. When you do a dump in Sirsi and specify the holdings to go to 949 field, it will remove any legacy (any 949 in the bib) and put the current holdings in the 949.
   
 
 # Full Extracts
