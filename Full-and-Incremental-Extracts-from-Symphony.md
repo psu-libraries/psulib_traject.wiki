@@ -8,12 +8,12 @@ Everything from Sirsi but
  `CARRELKEY, EBOOKREADR, EQUIP14DAY, EQUIP24FEE, EQUIP24HR, EQUIP3DAY, EQUIP4HR, EQUIP5DAY, EQUIP7DAY, ILL, LAPTOP, PALCI`
 * Including "junk tags" 
   * The "dump junk tag list" is not applied when we export MARC records for the BlackCat. 
-  * 59x and 9xx are both local control tags, which we may want to display (if not internal). 
-    eg. 090 is not included but 541 is included. 
+  * `59x` and `9xx` are both local control tags, which we may want to display (if not internal). 
+    eg. `090` is not included but `541` is included. 
 * Bound-with extract:  
-  Selects all the call numbers which are a `bound-with child` with their parent's `holdings information`, `title` and `catkey` of that bound-with child. The parent's title and catkey is appended and exported as a `591` field and the parent's holding information as a `949` to the child's extracted record.  
+  selects all the call numbers which are a `bound-with child` with their parent's `holdings information`, `title` and `catkey` of that bound-with child. The parent's title and catkey is appended and exported as a `591` field and the parent's holding information as a `949` to the child's extracted record.  
 * Holdings extract:  
-  The 949 will be used for the holdings. During the export of a record, any legacy data (any 949 in the bib) will be removed and the current holdings will be put in the 949.
+  The `949` will be used for the holdings. During the export of a record, any legacy data (any `949` in the bib) will be removed and the current holdings will be put in the `949`.
   
 
 # Full Extracts
