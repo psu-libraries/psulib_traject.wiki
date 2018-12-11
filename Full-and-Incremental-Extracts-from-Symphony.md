@@ -11,7 +11,7 @@ Everything from Sirsi but
   * 59x and 9xx are both local control tags, which we may want to display (if not internal). 
     eg. 090 is not included but 541 is included. 
 * Bound-with extract:  
-  Selects all the call numbers which are a `bound-with child` with their `holdings information`, `title` and the `catkey of the parent` of that bound-with child. The parent's title and the parent's catkey is appended and exported as a `591` field and the parent's holding information as a `949` to the child's extracted record.  
+  Selects all the call numbers which are a `bound-with child` with their `holdings information`, `title` and the `catkey of the parent` of that bound-with child. The parent's title and catkey is appended and exported as a `591` field and the parent's holding information as a `949` to the child's extracted record.  
 * Holdings extract:  
   The 949 will be used for the holdings. During the export of a record, any legacy data (any 949 in the bib) will be removed and the current holdings will be put in the 949.
   
