@@ -13,9 +13,8 @@ Everything from Sirsi but
 * Bound-with extract:  
   selects all the call numbers which are a `bound-with child` with their parent's `holdings information`, `title` and `catkey` of that bound-with child. The parent's title and catkey is appended and exported as a `591` field and the parent's holding information as a `949` to the child's extracted record.  
 * Holdings extract:  
-  The `949` will be used for the holdings. During the export of a record, any legacy data (any `949` in the bib) will be removed and the current holdings will be put in the `949`.
+  The `949` field is used for the holdings. During the export of a record, any legacy data (any `949` in the bib) is removed and the current holdings is exported.
   
-
 # Full Extracts
 1. Full extract steps needs to happen all in one day and can't happen overnight because of `adutext` clearing out the `/sirsi/Unicorn/Database/Edit` directory. It can start anytime after `adutext` finishes it's daily run. 
 
