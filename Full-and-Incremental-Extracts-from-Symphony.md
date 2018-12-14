@@ -6,10 +6,12 @@ Everything from Sirsi,
 * Excluding shadowed records, review records but not temporary records. (Most of the temporary records are shadowed.)
 * Excluding item types which should have been shadowed but the item, call or bib level were not shadowed:  
  `CARRELKEY, EBOOKREADR, EQUIP14DAY, EQUIP24FEE, EQUIP24HR, EQUIP3DAY, EQUIP4HR, EQUIP5DAY, EQUIP7DAY, ILL, LAPTOP, PALCI`
-* Including "junk tags" 
-  * The "dump junk tag list" is not applied when we export MARC records for the BlackCat. 
-  * `59x` and `9xx` are both local control tags, which we may want to display (if not internal). 
-    eg. `090` is not included but `541` is included. 
+* Excluding Junk tags: Generated a custom junk tag list for Blackcat (junktag_blackcat on Symphony):
+
+  ```
+   001, 029, 090, 590, 593, 594, 595, 596, 597, 598, 599, 799, 900, 901, 920, 921, 926, 927, 930, 948, 949, 960, 961, 977, 980, 990, 994, 998, 999
+  ```
+
 * Bound-with extract:  
   selects all the call numbers which are a `bound-with child` with their parent's `holdings information`, `title` and `catkey` of that bound-with child. The parent's title and catkey is appended and exported as a `591` field and the parent's holding information as a `949` to the child's extracted record.  
 * Holdings extract:  
