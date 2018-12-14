@@ -6,7 +6,7 @@ Everything from Sirsi,
 * Excluding shadowed records, review records but not temporary records. (Most of the temporary records are shadowed.)
 * Excluding item types which should have been shadowed but the item, call or bib level were not shadowed:  
  `CARRELKEY, EBOOKREADR, EQUIP14DAY, EQUIP24FEE, EQUIP24HR, EQUIP3DAY, EQUIP4HR, EQUIP5DAY, EQUIP7DAY, ILL, LAPTOP, PALCI`
-* Excluding Junk tags: Generated a custom junk tag list for Blackcat (junktag_blackcat on Symphony):
+* Excluding Junk tags: Generated a custom junk tag list for Blackcat (`junktag_blackcat` on Symphony):
 
   ```
    001, 029, 090, 590, 593, 594, 595, 596, 597, 598, 599, 799, 900, 901, 920, 921, 926, 927, 930, 948, 949, 960, 961, 977, 980, 990, 994, 998, 999
