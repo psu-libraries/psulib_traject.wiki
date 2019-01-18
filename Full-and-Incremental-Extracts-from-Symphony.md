@@ -18,7 +18,7 @@ Everything from Sirsi,
   The `949` field is used for current holdings. During the export of a record, any legacy data (any `949` in the bib) is removed.
   
 # Full Extracts
-1. Full extract can start anytime after `adutext` finishes it's daily run of clearing out the `/sirsi/Unicorn/Database/Edit` directory. 
+1. Full extract can start anytime after `adutext` finishes it's daily run of clearing out the `Database Edit` directory. 
 
 1.  On the Symphony side, shut off the sirsi cron job that sends records over to Blackcat.
 
