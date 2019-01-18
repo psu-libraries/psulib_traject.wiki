@@ -34,7 +34,7 @@ Everything from Sirsi,
     $ chown ansible_deploy_bot:sirsi <extract date>
     $ chmod 775 <extract date>
     ```
-1.  Extract all the Symphony MARC data and secure copy it to /data/symphony_data/full_extracts/<extract date> directory on the Blackcat server. The full extract creates the following files:
+1.  Extract all the Symphony MARC data and secure copy it to `/data/symphony_data/full_extracts/<extract date>` directory on the Blackcat server. The full extract creates the following files:
 
     ```
     blackcat_extr_<date>_<#>.mrc
