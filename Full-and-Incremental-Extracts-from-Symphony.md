@@ -25,6 +25,15 @@ Everything from Sirsi,
     ```
     #5,35 * * * * /sirsi/Psuscripts/Scripts/move_edited_records_to_blackcat >> /sirsi/Unicorn/PSULinkages/Blackcat/cron_log 2> /sirsi/Unicorn/PSULinkages/Blackcat/cron_error_log
     ```
+1.  On blackcat QA server 
+
+    ```
+    $ sudo -i
+    $ cd /data/symphony_data/full_extracts
+    $ mkdir <extract date>
+    $ chown ansible_deploy_bot:sirsi <extract date>
+    $ chmod 775 <extract date>
+    ```
 1.  Extract all the Symphony MARC data and send it to the Blackcat server.
     ``` 
     $ scp -P1855 /prodat/Vendorfiles/ExportRecords/BlackCAT/blackcat_dump.marc sirsi@blackcat01qa.vmhost.psu.edu:/data/symphony_data
