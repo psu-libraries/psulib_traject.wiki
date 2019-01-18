@@ -20,7 +20,7 @@ Everything from Sirsi,
 # Full Extracts
 1. Full extract can start anytime after `adutext` finishes it's daily run of clearing out the `Database Edit` directory. 
 
-1.  On the Symphony side, shut off the sirsi cron job that sends records over to Blackcat.
+1.  On the Symphony side, shut off the sirsi cron job that sends incremental records over to Blackcat.
 
     ```
     #5,35 * * * * /sirsi/Psuscripts/Scripts/move_edited_records_to_blackcat >> /sirsi/Unicorn/PSULinkages/Blackcat/cron_log 2> /sirsi/Unicorn/PSULinkages/Blackcat/cron_error_log
