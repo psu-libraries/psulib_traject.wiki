@@ -37,8 +37,10 @@ Everything from Sirsi,
 1.  Extract all the Symphony MARC data and secure copy it to `/data/symphony_data/full_extracts/<extract date>` directory on the Blackcat server. The full extract creates the following files:
 
     ```
-    blackcat_extr_<date>_<#>.mrc
-    blackcat_boundwith_<date>_<#>.mrc
+    blackcat_<date>_<#>.mrc
+    blackcat_<date>_bound_<#>.mrc
+    blackcat_<date>_max_exceed.mrc
+    blackcat_<date>_holdings_exceed.mrc
     ```
    
 1.  Run the full index on the Blackcat server.
