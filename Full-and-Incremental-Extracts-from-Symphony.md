@@ -17,8 +17,8 @@ Everything from Sirsi,
 * Holdings extract:  
   The `949` field is used for current holdings. During the export of a record, any legacy data (any `949` in the bib) is removed.
 * Marc Holdings extract
-* Records that exceeded the maximum export size 
-* Records that exceeded the maximum: 
+* Records that exceeded the maximum export size to be catalog dumped
+* Records that exceeded the maximum number of holdings to be catalog dumped: 
   Split these catalog record into smaller bib records
   
 # Full Extracts
