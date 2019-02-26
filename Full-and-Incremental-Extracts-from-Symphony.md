@@ -3,7 +3,7 @@ This page is to document the process for Full and Incremental extracts processed
 
 # What is included in a Symphony extract for BlackCat?
 Everything from Sirsi,
-* Excluding shadowed records, review records but not temporary records. (Most of the temporary records are shadowed.)
+* Excluding shadowed records but not temporary records. (Most of the temporary records are shadowed.) Review records will be excluded by the fact that they don't have any items associated with them (extraction begins at the item level)
 * Excluding item types:  
  `CARRELKEY, EBOOKREADR, EQUIP14DAY, EQUIP24FEE, EQUIP24HR, EQUIP3DAY, EQUIP4HR, EQUIP5DAY, EQUIP7DAY, ILL, LAPTOP, PALCI`
 * Excluding Junk tags: Generated a custom junk tag list for Blackcat (`junktag_blackcat` on Symphony):
