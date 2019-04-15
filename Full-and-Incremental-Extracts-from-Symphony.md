@@ -63,11 +63,4 @@ TBD
 * What happens if an item changes libraries? For instance, if a BOOKFLOAT item is checked into a different library, the item library changes (ie, the library changes). Since any change to the library (item library in Workflows) forces a re-index of the catalog record by putting the catalog key into `/sirsi/Unicorn/Database/Edit`, the incremental extracts will pick up records for re-indexing. 
 
 
-# Translation Maps
 
-TBD 
-
-
-***
-
-*Note: These processes will be elaborated as the process is fully tested and implemented.*
