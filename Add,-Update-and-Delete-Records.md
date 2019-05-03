@@ -1,31 +1,9 @@
-# Add and Update Records
+## Getting data out of Sirsi
 
-* [Script to add and update records](https://github.com/psu-libraries/psulib_traject/blob/master/scripts/add_upd_solr_indexes) to Blackcat index runs on `blackcat01qa` server every 15 minutes.
-* It processes MARC add/update extracts from Symphony. Check [Incrementals](https://github.com/psu-libraries/psulib_traject/wiki/Full-and-Incremental-Extracts-from-Symphony#incrementals) from Symphony to Blackcat for more info on add/update extracts.
-* Extracts on the Symphony side run every 30 minutes and are scp'd from production `Symphony` to the load directory (`/data/symphony_data/adds_updates`) on `blackcat01qa`. 
-* If there are extract files in the the load directory, the script runs a traject cmd to index `only the least recent MARC file`. 
-* Traject cmd runs from `/opt/psulib_traject` directory to update Blackcat index.
-  ```
-  bundle exec traject -s processing_thread_pool=7 -s log.file=/var/log/traject/traject.log -s log.error_file=/var/log/traject/traject_error.log -c /opt/psulib_traject/psulib_config.rb $marc_file"
-  ```
-* If there no extracts in the load directory, right now the script errors out because of a file not found on the ls command.
-* Traject logs are located at `/var/log/traject` directory.
-* The script adds a log entry to `/data/symphony_data/adds_updates/done/adds_updates.log` for each run with the name of the indexed marc file, the extract date of the file and total number of files in the load directory. This log file is rotated with logrotate.
-* Indexed marc file is moved to `/data/symphony_data/adds_updates/done` and a cleanup script runs the first of every month to clean up old index files that are over 365 days old.
+Extracts on the Symphony side run every 30 minutes [needs review] and are secure copied from production `Symphony` to the load directory (`/data/symphony_data/dailies`) on `blackcat01qa` with the filename matching this pattern: `daily_addupdate_YYYYMMDD.mrc` (note that month and day are zero-padded). 
 
-TODO:
-*  Should the script be able process all extracts that are in `/data/symphony_data/adds_updates` directory?
-*  Should not error if there are no files to process.
+## Bringing data into BlackCat
 
+The rake tasks in psulib_traject take care of indexing and deleting records programmatically via traject. These traject executions are logged with a note that it is coming from the incremental rake task in the traject log.  Indexed marc files and to-delete files are deleted upon success, if there's an error it will email.
 
-# Delete Records
-
-* [Script to delete records](https://github.com/psu-libraries/psulib_traject/blob/master/scripts/delete_solr_indexes) to Blackcat index runs on `blackcat01qa` server every 15 minutes.
-* It processes delete extracts from Symphony. Check [Incrementals](https://github.com/psu-libraries/psulib_traject/wiki/Full-and-Incremental-Extracts-from-Symphony-to-Blackcat#incrementals-to-blackcat) from Symphony to Blackcat for more info on delete extracts.
-* Extracts on the Symphony side run every 30 minutes and are scp'd from production `Symphony` to the load directory (`/data/symphony_data/deletes`) on `blackcat01qa`. 
-* If there are extract files in the the load directory, the script processes `only the least recent file`. This file includes a list of cat keys(id) to be deleted. The script runs curl commands to delete records from the index.
-  ```
-  /usr/bin/curl 'http://localhost:8983/solr/blacklight-core/update?commit=true' -H 'Content-type:text/xml' -d '<delete><id>$key</id></delete>'
-  ```
-* The script adds a log entry to `/data/symphony_data/deletes/done/deletes.log` for each run with the name of the processed deletes file, the extract date of the file and total number of files in the load directory. This log file is rotated with logrotate.
-* Processed file is moved to `/data/symphony_data/deletes/done` and a cleanup script runs the first of every month to clean up old files that are over 365 days old.
+Timing of the imports/deletes is handled via `wheneverize` settings in the psulib_traject application. Our deploy application has a task to execute the whenever settings as needed.
