@@ -10,7 +10,7 @@ Everything from Sirsi,
 * Excluding Junk tags: Generated a custom junk tag list for Blackcat (`dumpjunktag_blackcat` on Symphony):
 
   ```
-  001, 029, 090, 593, 594, 595, 596, 597, 598, 599, 799, 900, 901, 920, 921, 926, 927, 930, 948, 949, 960, 961, 977, 980, 990, 994, 998, 999
+  001, 029, 090, 593, 594, 595, 596, 597, 598, 599, 900, 901, 920, 921, 926, 927, 930, 948, 949, 960, 961, 977, 980, 990, 994, 998, 999
   ```
 
 * Bound-with extract:  
