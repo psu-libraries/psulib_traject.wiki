@@ -12,8 +12,8 @@ https://github.com/traject/traject.
 
 1.  Install Jruby
     ```
-    $ rbenv install jruby-9.2.0.0
-    $ rbenv local jruby-9.2.0.0
+    $ rbenv install jruby-9.2.5.0
+    $ rbenv local jruby-9.2.5.0
     ```
 
      Note: If the version you are looking for is not listed with `rbenv install -l`, try upgrading the ruby-build:
