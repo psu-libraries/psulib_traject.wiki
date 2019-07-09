@@ -43,13 +43,7 @@ Everything from Sirsi,
     blackcat_<date>_max_exceed.mrc
     blackcat_<date>_holdings_exceed.mrc
     ```
-   
-1.  Run the full index on the Blackcat server.
 
-1.  On the Symphony side, turn on the Sirsi cron job that sends records over to Blackcat.
-    ```
-    #5,35 * * * * /sirsi/Psuscripts/Scripts/move_edited_records_to_blackcat >> /sirsi/Unicorn/PSULinkages/Blackcat/cron_log 2> /sirsi/Unicorn/PSULinkages/Blackcat/cron_error_log
-    ```
 # Incrementals
 The incrementals are the add/updates and delete extracts from Symphony. The process is similar to full extract. 
 The incrementals are done once a day. When a bib record is modified, created or deleted their catkey goes in the Database Edit directory. The daily extract picks up the previous day's add/updates/delete catkeys from this dir which have been saved off (prior to adutext) in a file. The catkeys are processed similar to the full extract (see above). Any record that is included becomes adds and updates. Records that are not included are the deletes. Any catalog dump errors are emailed to Sirsi developer to be reviewed. The add/updates file contains the marc records. The deletes file contains a list of catkeys to be deleted. They are scp'ed to blackcat01qa.
