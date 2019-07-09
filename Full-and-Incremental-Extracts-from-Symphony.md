@@ -26,11 +26,6 @@ Everything from Sirsi,
 # Full Extracts
 1. Full extract can start anytime after `adutext` finishes it's daily run of clearing out the `Database Edit` directory. 
 
-1.  On the Symphony side, shut off the sirsi cron job that sends incremental records over to Blackcat.
-
-    ```
-    #5,35 * * * * /sirsi/Psuscripts/Scripts/move_edited_records_to_blackcat >> /sirsi/Unicorn/PSULinkages/Blackcat/cron_log 2> /sirsi/Unicorn/PSULinkages/Blackcat/cron_error_log
-    ```
 1.  On blackcat QA server 
 
     ```
@@ -40,7 +35,7 @@ Everything from Sirsi,
     $ chown ansible_deploy_bot:sirsi <extract date>
     $ chmod 775 <extract date>
     ```
-1.  Extract all the Symphony MARC data and secure copy it to `/data/symphony_data/full_extracts/<extract date>` directory on the Blackcat server. The full extract creates the following files:
+1.  See https://psu.app.box.com/file/488353096744 for instructions on how to do a full extract of all the Symphony MARC data and secure copy it to `/data/symphony_data/full_extracts/<extract date>` directory on the Blackcat server. The full extract creates the following files:
 
     ```
     blackcat_<date>_<#>.mrc
