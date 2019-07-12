@@ -28,7 +28,7 @@ Everything from Sirsi,
 
 1.  On blackcat QA server 
 
-Where <extract date> equals a zero padded date stamp like `YYYYMMDD`
+    Where `<extract date>` equals a zero padded date stamp like `YYYYMMDD`
 
     ```
     $ sudo mkdir /data/symphony_data/full_extracts/<extract date>
