@@ -28,12 +28,12 @@ Everything from Sirsi,
 
 1.  On blackcat QA server 
 
+Where <extract date> equals a zero padded date stamp like `YYYYMMDD`
+
     ```
-    $ sudo -i
-    $ cd /data/symphony_data/full_extracts
-    $ mkdir <extract date>
-    $ chown ansible_deploy_bot:sirsi <extract date>
-    $ chmod 775 <extract date>
+    $ sudo mkdir /data/symphony_data/full_extracts/<extract date>
+    $ sudo chown ansible_deploy_bot:sirsi /data/symphony_data/full_extracts/<extract date>
+    $ sudo chmod 775 /data/symphony_data/full_extracts/<extract date>
     ```
 1.  See https://psu.app.box.com/file/488353096744 for instructions on how to do a full extract of all the Symphony MARC data and secure copy it to `/data/symphony_data/full_extracts/<extract date>` directory on the Blackcat server. The full extract creates the following files:
 
