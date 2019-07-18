@@ -1,6 +1,12 @@
 ## Getting data out of Symphony
 
+### Daily
+
 Flat marc file extracts on the Symphony side at 4:10am every weekday and are secure copied from production Symphony to the load directory (`/data/symphony_data/daily`) on `blackcat01qa` with the filename matching this pattern: `daily_addupdate_YYYYMMDD.mrc` (note that month and day are zero-padded). Deletes are set to `daily_deletes_YYYYMMDD.txt` (again, zero-padded month and day). This process is managed outside of the concerns of the BlackCat application world, BlackCat expects it though.
+
+### Hourly
+
+_stubbed_
 
 ## Bringing data into BlackCat
 
