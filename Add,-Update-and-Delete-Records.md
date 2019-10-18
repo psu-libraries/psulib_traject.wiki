@@ -8,6 +8,10 @@ Flat marc file extracts on the Symphony side at 4:10am every weekday and are sec
 
 Flat marc file extracts on the Symphony side hourly from 7am to midnight every weekday and are secure copied from production Symphony to the load directory (`/data/symphony_data/hourly`) on `blackcat01qa` with the filename matching this pattern: `hourly_addupdate_YYYYMMDD.mrc` (note that month and day are zero-padded). Deletes are set to `houry_deletes_YYYYMMDD.txt` (again, zero-padded month and day). This process is managed outside of the concerns of the BlackCat application world, BlackCat expects it though.
 
+## Whenever
+
+[This](https://github.com/psu-libraries/psulib_traject/blob/master/config/schedule.rb) is the whenever gem schedule of processing data from Sirsi.
+
 ## Bringing data into BlackCat
 
 The [rake tasks](https://github.com/psu-libraries/psulib_traject/blob/master/lib/tasks/incrementals.rake) in `psulib_traject` take care of indexing and deleting records programmatically via `traject`. These `traject` executions are logged with a note that it is coming from the incremental rake task in the traject log.  Indexed marc files and to-delete files are deleted upon success, if there's an error it will email (via `mail` gem).
