@@ -11,7 +11,7 @@ Flat marc file extracts on the Symphony side hourly from 7am to midnight every w
 
 ### Midnight to 6am changes
 
-Currently changes made between midnight and 6am on weekdays *will not* be extracted from Symphony and loaded into the catalog *until the next daily run* (4:10am the next day).
+The first incremental hourly run at 7am will collect changes that occurred between midnight and 7am (rather than just the last hour).
 
 ### Whenever
 
