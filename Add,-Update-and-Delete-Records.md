@@ -2,7 +2,7 @@
 
 ### Daily
 
-A routine runs every weekday morning at 3am from symphony that dumps flat marc to the production indexer server. These chages are secure copied from production Symphony to the load directory (`/data/symphony_data/daily`) on `blackcat01qa` (the production indexer server) with the filename matching this pattern: `daily_addupdate_YYYYMMDD.mrc` (note that month and day are zero-padded). This is processed by the indexer at 4:10am. Deletes are set to `daily_deletes_YYYYMMDD.txt` (again, zero-padded month and day). The process of extracting data happens outside of the concerns of the BlackCat application world, BlackCat expects it though.
+A routine runs everyday morning at 3am from symphony that dumps flat marc to the production indexer server. These chages are secure copied from production Symphony to the load directory (`/data/symphony_data/daily`) on `blackcat01qa` (the production indexer server) with the filename matching this pattern: `daily_addupdate_YYYYMMDD.mrc` (note that month and day are zero-padded). This is processed by the indexer at 4:10am. Deletes are set to `daily_deletes_YYYYMMDD.txt` (again, zero-padded month and day). The process of extracting data happens outside of the concerns of the BlackCat application world, BlackCat expects it though.
 
 ### Hourly
 
