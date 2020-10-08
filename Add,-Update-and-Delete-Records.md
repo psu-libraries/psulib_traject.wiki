@@ -17,6 +17,10 @@ The first incremental hourly run at 7am will collect changes that occurred betwe
 
 [This](https://github.com/psu-libraries/psulib_traject/blob/master/config/schedule.rb) is the whenever gem schedule of processing data from Sirsi.
 
+### Splunk
+
+We have created a search in Splunk that will count the number of times an incremental task has finished. Then, with Dann Bohn's help, we setup an alert in Splunk to tell us when these tasks are not completing as expected.
+
 ## Bringing data into BlackCat
 
 The [rake tasks](https://github.com/psu-libraries/psulib_traject/blob/master/lib/tasks/incrementals.rake) in `psulib_traject` take care of indexing and deleting records programmatically via `traject`. These `traject` executions are logged with a note that it is coming from the incremental rake task in the traject log.  Indexed marc files and to-delete files are deleted upon success, if there's an error it will email (via `mail` gem).
