@@ -23,6 +23,6 @@ We have created a search in Splunk that will count the number of times an increm
 
 ## Bringing data into BlackCat
 
-The [rake tasks](https://github.com/psu-libraries/psulib_traject/blob/master/lib/tasks/incrementals.rake) in `psulib_traject` take care of indexing and deleting records programmatically via `traject`. These `traject` executions are logged with a note that it is coming from the incremental rake task in the traject log.  Indexed marc files and to-delete files are deleted upon success, if there's an error it will email (via `mail` gem).
+The [rake tasks](https://github.com/psu-libraries/psulib_traject/blob/master/lib/tasks/incrementals.rake) in `psulib_traject` take care of indexing and deleting records programmatically via `traject`. These `traject` executions are logged with a note that it is coming from the incremental rake task in the traject log.  Indexed marc files and to-delete files are deleted upon success, if there's an error it will be logged.
 
 Timing of the imports/deletes is handled via `whenever` gem [settings in the psulib_traject application](https://github.com/psu-libraries/psulib_traject/blob/master/config/schedule.rb). Our deploy application has a task to execute the whenever settings as needed.
