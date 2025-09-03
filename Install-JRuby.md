@@ -5,15 +5,15 @@ https://github.com/traject/traject.
 1. To run JRuby you will need a JRE (the JVM runtime environment) version 7 or higher.
    ```
    $ java --version
-     java 9
-     Java(TM) SE Runtime Environment (build 9+181)
-     Java HotSpot(TM) 64-Bit Server VM (build 9+181, mixed mode)
+      openjdk version "21.0.8" 2025-07-15
+      OpenJDK Runtime Environment Homebrew (build 21.0.8)
+      OpenJDK 64-Bit Server VM Homebrew (build 21.0.8, mixed mode, sharing)
    ```
 
 1.  Install Jruby
     ```
-    $ rbenv install jruby-9.3.9.0
-    $ rbenv local jruby-9.3.9.0
+    $ rbenv install jruby-10.0.2.0
+    $ rbenv local jruby-10.0.2.0
     ```
 
      Note: If the version you are looking for is not listed with `rbenv install -l`, try upgrading the ruby-build:
